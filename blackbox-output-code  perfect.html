@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Fresh Strawberries - Direct from Farm to You</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #4CAF50, #81C784); /* Nature green gradient */
+            background-image: url('https://images.unsplash.com/photo-1464965911861-746a04b4bca6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); /* Strawberry farm background image from Unsplash */
+            background-size: cover;
+            background-attachment: fixed;
+            color: #333;
+        }
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        h1 {
+            color: #D32F2F; /* Strawberry red */
+            font-size: 3em;
+            margin: 0;
+        }
+        .cart-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5em;
+            cursor: pointer;
+            background-color: #FFC107;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #D32F2F;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8em;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .hero img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .pricing {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .price-card {
+            background-color: #FFF8E1; /* Light yellow for freshness */
+            border: 2px solid #FFC107;
+            border-radius: 10px;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .price-card h3 {
+            color: #D32F2F;
+        }
+        .price-card button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .price-card button:hover {
+            background-color: #388E3C;
+        }
+        .cart {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        .cart h2 {
+            color: #D32F2F;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .cart-total {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .checkout-btn {
+            background-color: #D32F2F;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .checkout-btn:hover {
+            background-color: #B71C1C;
+        }
+        .contact {
+            background-color: #E8F5E8; /* Light green */
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+        .contact h2 {
+            color: #388E3C;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0,0,0,0.8);
+            color: white;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .pricing {
+                flex-direction: column;
+                align-items: center;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .cart {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍓 Farm Fresh Strawberries 🍓</h1>
+        <p>(Strawberry Farm)</p>
+        <p>Direct from our farm to your doorstep – Nature's sweetest delight!</p>
+        <div class="cart-icon" onclick="toggleCart()">🛒<span class="cart-count" id="cart-count">0</span></div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Fresh Strawberries on the Farm">
+            <p>Indulge in the juicy, farm-fresh strawberries picked straight from our fields near Mapro Garden, Mahabaleshwar. Bursting with flavor and packed with nutrients!</p>
+        </section>
+
+        <section class="pricing">
+            <div class="price-card">
+                <h3>½ kg</h3>
+                <p>₹250</p>
+                <p>Perfect for a small treat!</p>
+                <button onclick="addToCart('½ kg', 250)">Add to Cart</button>
+            </div>
+            <div class="price-card">
+                <h3>1 kg</h3>
+                <p>₹400</p>
+                <p>Great for sharing or stocking up!</p>
+                <button onclick="addToCart('1 kg', 400)">Add to Cart</button>
+            </div>
+        </section>
+
+        <section class="contact">
+            <h2>Contact Us</h2>
+            <p><strong>Phone:</strong></p>
+            <ul>
+                <li>MANOJ GADE: +91 9404405609</li>
+                <li>ADESH GADE: +91 9579482032</li>
+                <li>DHIRAJ GADE: +91 9359966005</li>
+            </ul>
+            <p><strong>Address:</strong> Near Mapro Garden, Mahabaleshwar, Maharashtra</p>
+            <p><strong>Delivery:</strong> We offer home delivery to Mumbai and Pune areas. Contact us to arrange!</p>
+            <p><strong>Note:</strong> Strawberry delivery will be done only on Wednesday.</p>
+            <p>Order now and enjoy the freshest strawberries delivered directly from the farm!</p>
+        </section>
+    </div>
+
+    <div class="cart" id="cart">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <div class="cart-total">Total: ₹<span id="total">0</span></div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Farm Fresh Strawberries. All rights reserved. Made with ❤️ for nature lovers.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(item, price) {
+            cart.push({ item, price });
+            total += price;
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const totalSpan = document.getElementById('total');
+
+            cartItems.innerHTML = '';
+            cart.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `<span>${item.item} - ₹${item.price}</span><button onclick="removeFromCart(${index})">Remove</button>`;
+                cartItems.appendChild(div);
+            });
+
+            cartCount.textContent = cart.length;
+            totalSpan.textContent = total;
+        }
+
+        function removeFromCart(index) {
+            total -= cart[index].price;
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            const cartDiv = document.getElementById('cart');
+            cartDiv.style.display = cartDiv.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function checkout() {
+            alert(`Thank you for your order! Total: ₹${total}. We will contact you soon for delivery details.`);
+            cart = [];
+            total = 0;
+            updateCart();
+            toggleCart();
+        }
+    </script>
+</body>
+</html>
